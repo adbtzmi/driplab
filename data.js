@@ -27,24 +27,24 @@ const DESIGNS = [
 
 // Selling prices in RM per piece, with a round neck or V-neck and standard fabric.
 const PRICES = {
-  'Short sleeve': 32, '3/4 sleeve': 34, 'Long sleeve': 36, 'Muslimah': 40, 'Singlet': 28,
-  'Kids short sleeve': 28, 'Kids long sleeve': 32, 'Kids Muslimah': 36, 'Kids singlet': 25,
+  'Short sleeve': 35, '3/4 sleeve': 38, 'Long sleeve': 40, 'Muslimah': 45, 'Singlet': 30,
+  'Kids short sleeve': 30, 'Kids long sleeve': 35, 'Kids Muslimah': 40, 'Kids singlet': 27,
 };
 const CUTS = Object.keys(PRICES);
 
 // Extra RM per piece. Anything not listed here is included in the price.
 const EXTRA = {
-  'Round neck stub': 8, 'Round neck cross': 8, 'Round neck zip': 8, 'Round neck 2 button': 8,
-  'Collar button': 4, 'Collar box placket': 4, 'Mandarin button': 4, 'Mandarin hidden button': 4,
-  'Collar no button': 8, 'Collar 1 button': 8, 'Collar 2 button': 8, 'Mandarin zip': 8, 'Collar zip': 8,
-  'Retro, no insert': 4, 'Retro': 5, 'Retro V-line': 5, 'Retro end': 5, 'Retro cross': 5,
-  'Collar Barbos': 8, 'Henley stub': 8, 'Collar loop': 8, 'Double cross V-neck': 15, 'Collar lace': 15,
-  'V-neck outer': 8, 'V-neck outer end': 8, 'V-neck stub': 8, 'V-neck diamond': 15, 'V-neck diamond outer': 15, 'V-neck double layer': 15,
-  'RJPK': 3, 'Diamond': 3,
-  'PK': 8, 'PU diamond': 8, 'Diamond V2': 8, 'Jacquard': 8, 'Waffle': 8, 'Micro lattice': 8, 'Vertical zigzag': 8, 'Popcorn': 8,
-  'Jacquard V2': 10, 'Beg mesh': 10, 'Square': 10, 'Cloudy': 10, 'Zinc': 10, 'Contour': 10, 'Wire': 10, 'Planet': 10,
-  'Tricot': 8, 'Lycra': 15, 'Fleece': 15,
-  'Oversize': 8, 'Raglan': 12, 'Baseball': 8, 'Rugby raglan': 8, 'NFL': 25,
+  'Round neck stub': 10, 'Round neck cross': 10, 'Round neck zip': 10, 'Round neck 2 button': 10,
+  'Collar button': 5, 'Collar box placket': 5, 'Mandarin button': 5, 'Mandarin hidden button': 5,
+  'Collar no button': 10, 'Collar 1 button': 10, 'Collar 2 button': 10, 'Mandarin zip': 10, 'Collar zip': 10,
+  'Retro, no insert': 5, 'Retro': 6, 'Retro V-line': 6, 'Retro end': 6, 'Retro cross': 6,
+  'Collar Barbos': 10, 'Henley stub': 10, 'Collar loop': 10, 'Double cross V-neck': 18, 'Collar lace': 18,
+  'V-neck outer': 10, 'V-neck outer end': 10, 'V-neck stub': 10, 'V-neck diamond': 18, 'V-neck diamond outer': 18, 'V-neck double layer': 18,
+  'RJPK': 4, 'Diamond': 4,
+  'PK': 10, 'PU diamond': 10, 'Diamond V2': 10, 'Jacquard': 10, 'Waffle': 10, 'Micro lattice': 10, 'Vertical zigzag': 10, 'Popcorn': 10,
+  'Jacquard V2': 12, 'Beg mesh': 12, 'Square': 12, 'Cloudy': 12, 'Zinc': 12, 'Contour': 12, 'Wire': 12, 'Planet': 12,
+  'Tricot': 10, 'Lycra': 18, 'Fleece': 18,
+  'Oversize': 10, 'Raglan': 15, 'Baseball': 10, 'Rugby raglan': 10, 'NFL': 30,
 };
 const FITS = ['Regular', 'Slim fit', 'Oversize', 'Raglan', 'Baseball', 'NFL', 'Rugby raglan'];
 
