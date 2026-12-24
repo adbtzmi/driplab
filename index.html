@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DripLab custom jerseys</title>
+<meta name="claude:search" content="Website for DripLab, a custom sublimation jersey maker. Visitors browse jersey designs by category and colour, choose a neckline, fabric and cut, see prices and size charts, and send the order brief on WhatsApp. Deep teal and cream with yellow buttons and large jersey mockups.">
+<meta name="description" content="DripLab makes custom sublimation jerseys for classes, clubs, sports teams and events. Pick a design, choose your neckline and fabric, see an estimate and order on WhatsApp.">
+<link rel="icon" href="img/icon.png">
+<link rel="canonical" href="https://adbtzmi.github.io/driplab/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adbtzmi.github.io/driplab/">
+<meta property="og:title" content="DripLab custom jerseys">
+<meta property="og:description" content="Custom sublimation jerseys from 5 pieces. Pick a design, see your price and order on WhatsApp.">
+<meta property="og:image" content="https://adbtzmi.github.io/driplab/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:ital,wght@0,400;0,600;0,800;1,800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#top" class="logo"><img src="img/logo.png" alt="DripLab" width="118" height="26"></a>
+  <nav aria-label="Main">
+    <a href="#work">Our work</a><a href="#designs">Designs</a><a href="#build">Build yours</a><a href="#prices">Prices</a><a href="#sizes">Sizes</a><a href="#order">How to order</a>
+  </nav>
+  <a class="btn small" data-wa href="#contact">WhatsApp us</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <h1>Custom jerseys for your class, club and crew</h1>
+    <p>Full sublimation printing, in your colours, with your logo, names and numbers. Bring your own artwork or start from one of our designs.</p>
+    <p class="acts"><a class="btn" href="#build">Build your jersey</a><a class="link" href="#designs">See the designs</a></p>
+  </div>
+  <img src="img/iium-retro.webp" width="1400" height="1284" alt="Cream and teal retro collar jersey made for IIUM, front and back">
+</section>
+
+<section class="work" id="work">
+  <div class="head"><h2>Made by DripLab</h2><p>One design carries across every cut, so the whole group matches: short sleeve, long sleeve, retro collar and Muslimah.</p></div>
+  <div class="grid">
+    <figure class="a"><div class="trio"><img src="img/iium-short.webp" alt="IIUM jersey, round neck short sleeve"><img src="img/iium-long.webp" alt="IIUM jersey, round neck long sleeve"><img src="img/iium-muslimah.webp" alt="IIUM jersey, Muslimah cut"></div><figcaption>IIUM Ivory Crest, 2025</figcaption></figure>
+    <figure class="b"><img src="img/science.webp" alt="Science Stream class jersey in maroon and cream, front and back"><figcaption>Science Stream class jersey</figcaption></figure>
+    <figure class="c"><img src="img/pesak-scene.webp" alt="Green PESAK jersey on hangers, front and back"><figcaption>PESAK, 2025</figcaption></figure>
+    <figure class="c"><img src="img/upp.webp" alt="White, maroon and blue UPP jersey on hangers"><figcaption>UPP jersey</figcaption></figure>
+    <figure class="c"><img src="img/qurban.webp" alt="Grey Qurban Crew jersey on hangers"><figcaption>Qurban Crew</figcaption></figure>
+    <figure class="c"><img src="img/fabric.webp" alt="Close-up of finished printed jersey fabric"><figcaption>The finished print, up close</figcaption></figure>
+  </div>
+</section>
+
+<section class="designs" id="designs">
+  <div class="head"><h2>Start from a design</h2><p>Tap a colour to preview it. We change the colours, wording, logos and numbers to suit you.</p></div>
+  <div class="chips" id="cats" role="group" aria-label="Design category"></div>
+  <div id="cards"></div>
+</section>
+
+<section class="build" id="build">
+  <div class="head"><h2>Build your jersey</h2><p>Choose what you know and skip what you don't. Your choices become a WhatsApp message, ready to send for a quote.</p></div>
+  <div class="cols">
+    <form id="form">
+      <fieldset><legend>Cuts you need <small>choose as many as you like</small></legend><div class="chips" id="cuts"></div></fieldset>
+      <fieldset><legend>Neckline</legend><div class="chips" id="ngroups"></div><div class="thumbs" id="necks"></div></fieldset>
+      <fieldset><legend>Fabric</legend><div class="chips" id="fgroups"></div><div class="thumbs" id="fabrics"></div></fieldset>
+      <fieldset><legend>Body fit</legend><div class="chips" id="fits"></div></fieldset>
+      <fieldset class="two"><legend>Your order</legend>
+        <label for="qty">How many pieces? (minimum 5)<input id="qty" type="number" min="5" inputmode="numeric" placeholder="e.g. 30"></label>
+        <label for="date">Needed by<input id="date" type="date"></label>
+        <label for="org">Team, class or company<input id="org" type="text" autocomplete="organization"></label>
+        <label for="note">Anything else?<input id="note" type="text" placeholder="Colours, logos, names and numbers"></label>
+      </fieldset>
+    </form>
+    <aside aria-label="Your jersey"><img id="pick" alt=""><dl id="sum"></dl><p class="est"><b id="est"></b><span id="tot"></span><small>Estimate only. Until you choose, it assumes a round neck and standard fabric. Plus sizes and postage are extra.</small></p><a class="btn" id="send" href="#contact">Send on WhatsApp</a><button type="button" id="copy" class="plain">Copy the message instead</button><p id="said" role="status"></p></aside>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="head"><h2>Jersey prices</h2><p>Every jersey includes full front and back printing, one name, one number, a round neck or V-neck and standard eyelet or interlock fabric. Minimum order: 5 pieces.</p></div>
+  <div class="pcols">
+    <table id="ptbl"></table>
+    <div><h3>Extras, per piece</h3><dl>
+      <dt>Collar or retro collar</dt><dd>from +RM4</dd>
+      <dt>Special necklines</dt><dd>+RM8 to +RM15</dd>
+      <dt>RJPK or Diamond fabric</dt><dd>+RM3</dd>
+      <dt>Premium or heavy fabric</dt><dd>+RM8 to +RM15</dd>
+      <dt>Oversize, baseball or rugby raglan fit</dt><dd>+RM8</dd>
+      <dt>Raglan fit</dt><dd>+RM12</dd>
+      <dt>NFL fit</dt><dd>+RM25</dd>
+      <dt>Sizes 3XL to 5XL</dt><dd>+RM5</dd>
+      <dt>Sizes 6XL to 8XL</dt><dd>+RM10</dd>
+      <dt>Sizes 9XL to 11XL</dt><dd>+RM15</dd>
+      <dt>Sizes 12XL and up</dt><dd>Ask us</dd>
+    </dl></div>
+  </div>
+</section>
+
+<section class="sizes" id="sizes">
+  <div class="head"><h2>Find your size</h2><p>All measurements are in inches and can vary by about 1 inch. Lay a shirt that fits you flat, measure across the chest and double it.</p></div>
+  <div class="bar"><div class="chips" id="charts"></div><label for="chest">Chest of a shirt that fits<input id="chest" type="number" min="20" max="80" step="0.5" inputmode="decimal" placeholder="e.g. 41"></label></div>
+  <p id="fit" role="status"></p>
+  <div class="scroll"><table id="tbl"></table></div>
+</section>
+
+<section class="more" id="more">
+  <div class="head"><h2>More than jerseys</h2></div>
+  <ul>
+    <li><h3>Hoodies, sweatshirts and jackets</h3><p>Fully printed in tricot, fleece or lycra.</p><b>Adult from RM59</b></li>
+    <li><h3>Windbreakers</h3><p>Microfiber peach or poly micro, with optional hood and netting.</p><b>Adult from RM89</b></li>
+    <li><h3>Corporate shirts</h3><p>Sublimation shirts with embroidered names and logos.</p><b>From RM75</b></li>
+    <li><h3>Shorts and long pants</h3><p>Eyelet, tricot, fleece or lycra, for adults and kids.</p><b>Adult shorts from RM35, long pants from RM42</b></li>
+    <li><h3>Event extras</h3><p>Flags, scarves, bandanas, headbuffs, ties and aprons.</p><b>Ask us for a price</b></li>
+  </ul>
+</section>
+
+<section class="order" id="order">
+  <div class="head"><h2>How ordering works</h2></div>
+  <ol>
+    <li><h3>Tell us your idea</h3><p>Send your design pick, a sketch or a logo, with your quantity (5 pieces or more) and date.</p></li>
+    <li><h3>Approve the mockup</h3><p>We show you the front and back before anything is printed.</p></li>
+    <li><h3>Confirm sizes and pay a 70% deposit</h3><p>Send the list of sizes, names and numbers. The deposit starts production.</p></li>
+    <li><h3>Get your jerseys</h3><p>Production usually takes 7 to 14 working days after the deposit.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer id="contact">
+  <div><h2>Let's make your jersey</h2><p>Send us your idea and we'll reply with a quote.</p><a class="btn" data-wa href="#contact">WhatsApp <span data-num></span></a></div>
+  <div class="foot"><img src="img/logo.png" alt="DripLab" width="118" height="26"><p>By Fathworks Global<br>Sungai Petani, Kedah<br><a href="mailto:fathworksglobal@gmail.com">fathworksglobal@gmail.com</a></p></div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

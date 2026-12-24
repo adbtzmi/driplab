@@ -1,0 +1,78 @@
+// Edit this file to change the site's details, designs and size charts.
+const PHONE = '601135140195'; // WhatsApp number, with 60 in front and no spaces
+const PHONE_TEXT = '011-3514 0195';
+const MIN_ORDER = 5; // pieces; also written in index.html
+
+// Each design has 4 colourways with codes in a row: CL101, CL102, CL103, CL104.
+const DESIGNS = [
+  ['Class', 'CL', 101, ['Green #16391f', 'Maroon #4a1f22', 'Navy #1f3358', 'Purple #3a2350']],
+  ['Class', 'CL', 105, ['Brown #6b4a45', 'Purple #4d3a6b', 'Plum #7d4c74', 'Blue #3f5a8a']],
+  ['Class', 'CL', 109, ['Red #b3151f', 'Green #166b35', 'Purple #6b3a86', 'Blue #2d2f94']],
+  ['Class', 'CL', 113, ['Maroon #5e1620', 'Purple #3c1a58', 'Navy #2c3270', 'Black #141414']],
+  ['Class', 'CL', 117, ['Olive #3f5a2c', 'Teal #0d5e66', 'Purple #553a78', 'Brown #5e4012']],
+  ['Class', 'CL', 121, ['Blue #1f7fb0', 'Brown #8a5226', 'Green #2f7d3f', 'Plum #8a3a62']],
+  ['Sport', 'SP', 101, ['Purple #54307a', 'Red #8e0c14', 'Pink #c2397a', 'Blue #0f4a80']],
+  ['Sport', 'SP', 105, ['Navy #1f1560', 'Maroon #7a0a1e', 'Olive #3a5c12', 'Plum #4a0f4a']],
+  ['Sport', 'SP', 109, ['Red #c4272b', 'Green #0b8a55', 'Purple #7d3f9a', 'Steel blue #3c7186']],
+  ['Sport', 'SP', 113, ['Pink #d0234f', 'Teal #0b8577', 'Purple #7a47a6', 'Blue #5560b8']],
+  ['Sport', 'SP', 117, ['Gold #7a5a1a', 'Purple #6a3a7a', 'Blue #3a4f8c', 'Green #23643f']],
+  ['Club', 'CB', 101, ['Maroon #6e1a16', 'Pink #c04a7c', 'Purple #572a7e', 'Blue #1f3a9a']],
+  ['Club', 'CB', 105, ['Pink #e58ba6', 'Blue #5a7cc8', 'Purple #7a5a96', 'Green #4a7a56']],
+  ['Club', 'CB', 109, ['Red #8a1820', 'Navy #3a4680', 'Teal #0c6468', 'Purple #5a2560']],
+  ['Racing', 'RC', 101, ['Red #e0231e', 'Teal #108a9a', 'Purple #7a55c8', 'Pink #d8107e']],
+  ['Floral', 'FL', 101, ['Sky #b9dbe4', 'Peach #e8c9bc', 'Lilac #cfc6e6', 'Pale lilac #ddd8ee']],
+  ['Floral', 'FL', 105, ['Teal #0f6a80', 'Pink #c01468', 'Rust #8a3020', 'Lilac #8a76b8']],
+  ['Family Day', 'FD', 105, ['Teal #0f7d70', 'Navy #2c3a90', 'Pink #b03a6a', 'Purple #5a3580']],
+];
+
+// Selling prices in RM per piece, with a round neck or V-neck and standard fabric.
+const PRICES = {
+  'Short sleeve': 32, '3/4 sleeve': 34, 'Long sleeve': 36, 'Muslimah': 40, 'Singlet': 28,
+  'Kids short sleeve': 28, 'Kids long sleeve': 32, 'Kids Muslimah': 36, 'Kids singlet': 25,
+};
+const CUTS = Object.keys(PRICES);
+
+// Extra RM per piece. Anything not listed here is included in the price.
+const EXTRA = {
+  'Round neck stub': 8, 'Round neck cross': 8, 'Round neck zip': 8, 'Round neck 2 button': 8,
+  'Collar button': 4, 'Collar box placket': 4, 'Mandarin button': 4, 'Mandarin hidden button': 4,
+  'Collar no button': 8, 'Collar 1 button': 8, 'Collar 2 button': 8, 'Mandarin zip': 8, 'Collar zip': 8,
+  'Retro, no insert': 4, 'Retro': 5, 'Retro V-line': 5, 'Retro end': 5, 'Retro cross': 5,
+  'Collar Barbos': 8, 'Henley stub': 8, 'Collar loop': 8, 'Double cross V-neck': 15, 'Collar lace': 15,
+  'V-neck outer': 8, 'V-neck outer end': 8, 'V-neck stub': 8, 'V-neck diamond': 15, 'V-neck diamond outer': 15, 'V-neck double layer': 15,
+  'RJPK': 3, 'Diamond': 3,
+  'PK': 8, 'PU diamond': 8, 'Diamond V2': 8, 'Jacquard': 8, 'Waffle': 8, 'Micro lattice': 8, 'Vertical zigzag': 8, 'Popcorn': 8,
+  'Jacquard V2': 10, 'Beg mesh': 10, 'Square': 10, 'Cloudy': 10, 'Zinc': 10, 'Contour': 10, 'Wire': 10, 'Planet': 10,
+  'Tricot': 8, 'Lycra': 15, 'Fleece': 15,
+  'Oversize': 8, 'Raglan': 12, 'Baseball': 8, 'Rugby raglan': 8, 'NFL': 25,
+};
+const FITS = ['Regular', 'Slim fit', 'Oversize', 'Raglan', 'Baseball', 'NFL', 'Rugby raglan'];
+
+// Photos are img/necks/0.webp, 1.webp and so on, in this order.
+const NECKS = {
+  'Round and V-neck': ['Round neck', 'V-neck', 'V-neck cross', 'V-neck end', 'Round neck stub', 'Round neck cross', 'Round neck zip', 'Round neck 2 button'],
+  'Collar': ['Collar button', 'Collar box placket', 'Mandarin button', 'Mandarin hidden button', 'Collar no button', 'Collar 1 button', 'Collar 2 button', 'Mandarin zip', 'Collar zip'],
+  'Retro collar': ['Retro, no insert', 'Retro', 'Retro V-line', 'Retro end', 'Retro cross'],
+  'Trendy': ['Collar Barbos', 'Henley stub', 'Collar loop', 'Double cross V-neck', 'Collar lace', 'V-neck outer', 'V-neck outer end', 'V-neck stub', 'V-neck diamond', 'V-neck diamond outer', 'V-neck double layer'],
+};
+
+// Photos are img/fabrics/0.webp and so on. Weight is in GSM.
+const FABRICS = [
+  ['Eyelet', '165–170', 'Standard'], ['Mini eyelet', '165–170', 'Standard'], ['RJPK', '175–190', 'Standard'], ['PK', '155–160', 'Premium'],
+  ['Interlock', '155–160', 'Standard'], ['Diamond', '160–165', 'Standard'], ['PU diamond', '140–155', 'Premium'], ['Diamond V2', '175–180', 'Premium'],
+  ['Jacquard', '140–145', 'Premium'], ['Jacquard V2', '160–165', 'Premium'], ['Waffle', '150–155', 'Premium'], ['Micro lattice', '135–140', 'Premium'],
+  ['Vertical zigzag', '175–180', 'Premium'], ['Popcorn', '155–160', 'Premium'], ['Beg mesh', '225–230', 'Premium'], ['Square', '150–155', 'Premium'],
+  ['Cloudy', '170–175', 'Premium'], ['Zinc', '160–165', 'Premium'], ['Contour', '160–165', 'Premium'], ['Wire', '150–155', 'Premium'],
+  ['Planet', '150', 'Premium'], ['Lycra', '240–280', 'Heavy'], ['Fleece', '240–280', 'Heavy'], ['Tricot', '200–220', 'Heavy'],
+];
+
+// One row per size, values in the same order as the column names. Inches.
+const TOP = 'Size,Length,Chest,Shoulder,Short sleeve,Long sleeve';
+const CHARTS = {
+  'Regular': [TOP, 'XS 25 36 15 8 22', 'S 26 38 16 8.5 22.5', 'M 27 40 17 9 23', 'L 28 42 18 9.5 23.5', 'XL 29 44 19 10 23.5', '2XL 29 46 20 10.5 24', '3XL 30 48 21 11 24', '4XL 31 50 22 11.5 24.5', '5XL 32 52 23 12 24.5', '6XL 33 54 24 12.5 25', '7XL 34 56 25 13 25', '8XL 35 58 26 13.5 25.5', '9XL 36 60 27 14 25.5', '10XL 37 62 28 14.5 26', '11XL 37 64 29 15 26', '12XL 38 66 30 15.5 26.5', '13XL 39 68 31 16 26.5', '14XL 39 70 32 16.5 27', '15XL 40 70 32 16.5 27'],
+  'Slim fit': [TOP, 'XS 25 34 15 7.5 22', 'S 26 36 16 8 22.5', 'M 27 38 17 8.5 23', 'L 28 40 18 9 23.5', 'XL 29 42 19 9.5 23.5', '2XL 29 44 20 10 24', '3XL 30 46 21 10.5 24', '4XL 31 48 22 11 24.5', '5XL 32 50 23 11.5 24.5', '6XL 33 52 24 12 25', '7XL 34 54 25 12.5 25', '8XL 35 56 26 13 25.5'],
+  'Muslimah': ['Size,Length,Chest,Shoulder,Long sleeve', 'XS 30 36 15 22', 'S 31 38 16 22.5', 'M 32 40 17 23', 'L 33 42 18 23.5', 'XL 34 44 19 24', '2XL 35 46 20 24.5', '3XL 36 48 21 25', '4XL 37 50 22 25.5', '5XL 38 52 23 26', '6XL 39 54 24 26.5', '7XL 40 56 25 27', '8XL 41 58 26 27.5'],
+  'Kids': [TOP, '22_(6–12m) 17 28 11.5 5.5 16', '24_(1–2y) 18 29 12 6 16.5', '26_(3–4y) 19 30 12.5 6 17', '28_(5–6y) 20 31 13 6.5 17.5', '30_(7–8y) 21 32 13.5 6.5 18', '32_(9–10y) 22 33 14 7 18.5', '34_(11–12y) 23 34 14.5 7.5 19'],
+  'Kids Muslimah': ['Size,Length,Chest,Shoulder,Long sleeve', '22 21 28 11.5 16', '24 22 29 12 16.5', '26 23 30 12.5 17', '28 24 31 13 17.5', '30 25 32 13.5 18', '32 26 33 14 18.5', '34 27 34 14.5 19'],
+  'Shorts': ['Size,Length,Waist (stretch),Hip', 'XS 15.5 36 36', 'S 16.5 38 38', 'M 17.5 40 40', 'L 18.5 42 42', 'XL 19.5 44 44', '2XL 20.5 46 46', '3XL 21.5 48 48', '4XL 22.5 50 50', '5XL 23.5 52 52', '6XL 24.5 54 54', '7XL 25.5 56 56', '8XL 26.5 58 58'],
+};
