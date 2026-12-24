@@ -44,9 +44,9 @@ const EXTRA = {
   'PK': 10, 'PU diamond': 10, 'Diamond V2': 10, 'Jacquard': 10, 'Waffle': 10, 'Micro lattice': 10, 'Vertical zigzag': 10, 'Popcorn': 10,
   'Jacquard V2': 12, 'Beg mesh': 12, 'Square': 12, 'Cloudy': 12, 'Zinc': 12, 'Contour': 12, 'Wire': 12, 'Planet': 12,
   'Tricot': 10, 'Lycra': 18, 'Fleece': 18,
-  'Oversize': 10, 'Raglan': 15, 'Baseball': 10, 'Rugby raglan': 10, 'NFL': 30,
+  'Oversize 1–2 sizes': 10, 'Oversize 3 sizes': 15, 'Raglan': 15, 'Baseball': 10, 'Rugby raglan': 10, 'NFL': 30,
 };
-const FITS = ['Regular', 'Slim fit', 'Oversize', 'Raglan', 'Baseball', 'NFL', 'Rugby raglan'];
+const FITS = ['Regular', 'Slim fit', 'Oversize 1–2 sizes', 'Oversize 3 sizes', 'Raglan', 'Baseball', 'NFL', 'Rugby raglan'];
 
 // Photos are img/necks/0.webp, 1.webp and so on, in this order.
 const NECKS = {
