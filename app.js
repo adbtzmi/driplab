@@ -34,12 +34,15 @@ function build() {
   $('fabrics').innerHTML = FABRICS.map((f, i) => f[2] !== S.fgroup ? '' : `<button type="button" id="fab-${i}" data-k="fabric" data-v="${f[0]}" aria-pressed="${S.fabric === f[0]}"><img src="img/fabrics/${i}.webp" alt=""><span>${f[0]}<small>${f[1]} GSM</small><small>${plus(f[0])}</small></span></button>`).join('');
 }
 
+const promoOn = () => Date.now() <= Date.parse(PROMO.ends);
+
 // Price per piece and total, as a range when the chosen cuts cost different amounts.
 function estimate() {
-  const base = S.cuts.map(c => PRICES[c]).filter(Boolean); if (!base.length) return null;
+  const deal = promoOn() && parseInt(S.f.qty) >= PROMO.min;
+  const base = S.cuts.map(c => (deal && PROMO.prices[c]) || PRICES[c]).filter(Boolean); if (!base.length) return null;
   const more = [S.neck, S.fabric, S.fit].reduce((t, n) => t + (EXTRA[n] || 0), 0), q = parseInt(S.f.qty) || 0;
   const range = m => [...new Set([Math.min(...base), Math.max(...base)].map(b => ((b + more) * m).toLocaleString('en-MY')))].join('–');
-  return { each: `RM${range(1)} each`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
+  return { each: `RM${range(1)} each${deal && S.cuts.some(c => PROMO.prices[c]) ? ' (promo)' : ''}`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
 }
 
 function summary() {
@@ -73,12 +76,17 @@ function sizes() {
     : `Try size ${data[hit][0].replace('_', ' ')} (chest ${data[hit][ci]} inches).`;
 }
 
+function promo() {
+  $('promo').hidden = !promoOn();
+  $('promolist').innerHTML = Object.entries(PROMO.prices).map(([n, p]) => `<li><span>${n}</span><b>RM${p}</b><s>RM${PRICES[n]}</s></li>`).join('');
+}
+
 function prices() {
   const row = (n, k) => `<tr><th scope="row">${n}</th><td>RM${PRICES[n]}</td><td>${PRICES[k] ? 'RM' + PRICES[k] : 'Ask us'}</td></tr>`;
   $('ptbl').innerHTML = `<thead><tr><th scope="col">Per piece</th><th scope="col">Adult</th><th scope="col">Kids</th></tr></thead><tbody>${row('Short sleeve', 'Kids short sleeve')}${row('3/4 sleeve')}${row('Long sleeve', 'Kids long sleeve')}${row('Muslimah', 'Kids Muslimah')}${row('Singlet', 'Kids singlet')}</tbody>`;
 }
 
-function all() { prices(); cards(); build(); summary(); sizes(); }
+function all() { promo(); prices(); cards(); build(); summary(); sizes(); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -102,7 +110,7 @@ document.addEventListener('input', e => {
   S.f[e.target.id] = e.target.value; e.target.id === 'chest' ? sizes() : summary();
 });
 $('form').addEventListener('submit', e => e.preventDefault());
-for (const a of document.querySelectorAll('[data-wa]')) a.href = wa("Hi DripLab, I'd like to ask about custom jerseys.");
+for (const a of document.querySelectorAll('[data-wa]')) a.href = wa(`Hi DripLab, I'd like to ask about ${a.dataset.wa || 'custom jerseys'}.`);
 for (const n of document.querySelectorAll('[data-num]')) n.textContent = PHONE_TEXT;
 
 // Keeps choices when the preview page reloads itself; does nothing on a normal website.
