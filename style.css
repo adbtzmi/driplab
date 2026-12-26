@@ -125,6 +125,11 @@ tr.hit>*{background:var(--orange)}
 .order li{border-top:6px solid var(--green);padding-top:16px}
 .order li:last-child{border-color:var(--orange)}
 
+.terms:nth-of-type(even){background:#fff}
+.terms ol{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 56px}
+.terms li{counter-increment:t;position:relative;padding-left:52px}
+.terms li::before{content:counter(t);position:absolute;left:0;top:-4px;width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--deep);font-weight:800;display:grid;place-items:center}
+
 footer{background:var(--deep);color:#fff;padding-block:clamp(48px,7vw,88px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:40px}
 footer .btn{margin-top:22px}footer h2+p{margin-top:10px}
 .foot p{margin-top:12px;font-size:15px}.foot a{display:inline-block;padding:8px 0}.foot .soc a{margin-right:20px;font-weight:600}
