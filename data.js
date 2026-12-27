@@ -5,31 +5,42 @@ const MIN_ORDER = 5; // pieces; also written in index.html
 
 // Year-end promo. It switches itself off after the end time, Malaysia time.
 const PROMO = {
-  ends: '2026-12-31T23:59:59+08:00', min: 10,
+  ends: '2026-12-31T23:59:59+08:00', min: 5,
   prices: { 'Short sleeve': 30, '3/4 sleeve': 33, 'Long sleeve': 35, 'Muslimah': 40 },
 };
 
-// Each design has 4 colourways with codes in a row: CL101, CL102, CL103, CL104.
+// Our own designs. Colours of one design have codes in a row: DL13, DL14, DL15, DL16.
+// Photos are img/designs/dl13.webp and so on.
 const DESIGNS = [
-  ['Class', 'CL', 101, ['Green #16391f', 'Maroon #4a1f22', 'Navy #1f3358', 'Purple #3a2350']],
-  ['Class', 'CL', 105, ['Brown #6b4a45', 'Purple #4d3a6b', 'Plum #7d4c74', 'Blue #3f5a8a']],
-  ['Class', 'CL', 109, ['Red #b3151f', 'Green #166b35', 'Purple #6b3a86', 'Blue #2d2f94']],
-  ['Class', 'CL', 113, ['Maroon #5e1620', 'Purple #3c1a58', 'Navy #2c3270', 'Black #141414']],
-  ['Class', 'CL', 117, ['Olive #3f5a2c', 'Teal #0d5e66', 'Purple #553a78', 'Brown #5e4012']],
-  ['Class', 'CL', 121, ['Blue #1f7fb0', 'Brown #8a5226', 'Green #2f7d3f', 'Plum #8a3a62']],
-  ['Sport', 'SP', 101, ['Purple #54307a', 'Red #8e0c14', 'Pink #c2397a', 'Blue #0f4a80']],
-  ['Sport', 'SP', 105, ['Navy #1f1560', 'Maroon #7a0a1e', 'Olive #3a5c12', 'Plum #4a0f4a']],
-  ['Sport', 'SP', 109, ['Red #c4272b', 'Green #0b8a55', 'Purple #7d3f9a', 'Steel blue #3c7186']],
-  ['Sport', 'SP', 113, ['Pink #d0234f', 'Teal #0b8577', 'Purple #7a47a6', 'Blue #5560b8']],
-  ['Sport', 'SP', 117, ['Gold #7a5a1a', 'Purple #6a3a7a', 'Blue #3a4f8c', 'Green #23643f']],
-  ['Club', 'CB', 101, ['Maroon #6e1a16', 'Pink #c04a7c', 'Purple #572a7e', 'Blue #1f3a9a']],
-  ['Club', 'CB', 105, ['Pink #e58ba6', 'Blue #5a7cc8', 'Purple #7a5a96', 'Green #4a7a56']],
-  ['Club', 'CB', 109, ['Red #8a1820', 'Navy #3a4680', 'Teal #0c6468', 'Purple #5a2560']],
-  ['Racing', 'RC', 101, ['Red #e0231e', 'Teal #108a9a', 'Purple #7a55c8', 'Pink #d8107e']],
-  ['Floral', 'FL', 101, ['Sky #b9dbe4', 'Peach #e8c9bc', 'Lilac #cfc6e6', 'Pale lilac #ddd8ee']],
-  ['Floral', 'FL', 105, ['Teal #0f6a80', 'Pink #c01468', 'Rust #8a3020', 'Lilac #8a76b8']],
-  ['Family Day', 'FD', 105, ['Teal #0f7d70', 'Navy #2c3a90', 'Pink #b03a6a', 'Purple #5a3580']],
+  ['Class', 'DL', 1, ['Navy #1b2f63']],
+  ['Class', 'DL', 2, ['Cream #e6dcc4']],
+  ['Class', 'DL', 3, ['Green #15382b']],
+  ['Class', 'DL', 4, ['Black #1d1d20']],
+  ['Class', 'DL', 5, ['Teal #114b4b']],
+  ['Class', 'DL', 6, ['Plum #5c2342']],
+  ['Class', 'DL', 7, ['Charcoal #2a2c31']],
+  ['Class', 'DL', 8, ['Blue #253c86']],
+  ['Class', 'DL', 33, ['Navy #16225a', 'Maroon #4c1420', 'Green #12402c', 'Black #1c1d22']],
+  ['Sport', 'DL', 9, ['Black #111214']],
+  ['Sport', 'DL', 10, ['White #f1f1ee']],
+  ['Sport', 'DL', 11, ['Purple #2f1d5c']],
+  ['Sport', 'DL', 12, ['White and blue #2f55b8']],
+  ['Sport', 'DL', 13, ['Blue #1f3a8c', 'Maroon #7a1c2e', 'Green #14623f', 'Purple #4a2480']],
+  ['Club', 'DL', 17, ['Black #151518']],
+  ['Club', 'DL', 18, ['Army green #55663a']],
+  ['Club', 'DL', 19, ['Midnight #1b1630']],
+  ['Club', 'DL', 20, ['Green #1c5238']],
+  ['Club', 'DL', 21, ['Pink #e29ab4', 'Blue #8fb4e0', 'Purple #b79be0', 'Green #a5d6b4']],
+  ['Floral', 'DL', 25, ['Cream #efe3cd', 'Navy #1a2340']],
+  ['Floral', 'DL', 27, ['Blue #246a86', 'Plum #7c3a72']],
+  ['Family Day', 'DL', 29, ['Cream and green #1f7a66']],
+  ['Family Day', 'DL', 30, ['Mint #bfe0d6']],
+  ['Family Day', 'DL', 31, ['White and blue #2450a0']],
+  ['Family Day', 'DL', 32, ['Teal #12505a']],
 ];
+
+// Work shirts, shown under More products. Photos are img/designs/km01.webp and so on.
+const SHIRTS = [['KM01', 'navy songket'], ['KM02', 'maroon songket'], ['KM03', 'green songket'], ['KM04', 'purple songket'], ['KM05', 'teal lines'], ['KM06', 'grey and orange'], ['KM07', 'blue hexagon']];
 
 // Selling prices in RM per piece, with a round neck or V-neck and standard fabric.
 const PRICES = {

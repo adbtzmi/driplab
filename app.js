@@ -4,7 +4,7 @@ const FIELDS = ['qty', 'date', 'org', 'note', 'chest'];
 const start = { design: 0, colour: 0, picked: false, shown: {}, cat: 'All', cuts: ['Short sleeve'], ngroup: 'Round and V-neck', neck: '', fgroup: 'Standard', fabric: '', fit: '', chart: 'Regular', f: {} };
 let S = { ...start };
 
-const code = (d, c) => DESIGNS[d][1] + (DESIGNS[d][2] + c);
+const code = (d, c) => DESIGNS[d][1] + String(DESIGNS[d][2] + c).padStart(2, '0');
 const src = (d, c) => `img/designs/${code(d, c).toLowerCase()}.webp`;
 const split = s => { const i = s.lastIndexOf(' '); return [s.slice(0, i), s.slice(i + 1)]; };
 const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
@@ -86,7 +86,11 @@ function prices() {
   $('ptbl').innerHTML = `<thead><tr><th scope="col">Per piece</th><th scope="col">Adult</th><th scope="col">Kids</th></tr></thead><tbody>${row('Short sleeve', 'Kids short sleeve')}${row('3/4 sleeve')}${row('Long sleeve', 'Kids long sleeve')}${row('Muslimah', 'Kids Muslimah')}${row('Singlet', 'Kids singlet')}</tbody>`;
 }
 
-function all() { promo(); prices(); cards(); build(); summary(); sizes(); }
+function shirts() {
+  $('shirts').innerHTML = SHIRTS.map(([k, n]) => `<li><a href="${wa(`Hi DripLab, I'd like to ask about work shirt ${k} (${n}).`)}"><img loading="lazy" src="img/designs/${k.toLowerCase()}.webp" alt="Work shirt ${k}, ${n}"><b>${k}</b></a></li>`).join('');
+}
+
+function all() { shirts(); promo(); prices(); cards(); build(); summary(); sizes(); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
