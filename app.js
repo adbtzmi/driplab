@@ -1,26 +1,26 @@
 {
 const $ = id => document.getElementById(id);
 const FIELDS = ['qty', 'date', 'org', 'note', 'chest'];
-const start = { design: 0, colour: 0, picked: false, shown: {}, cat: 'All', cuts: ['Short sleeve'], ngroup: 'Round and V-neck', neck: '', fgroup: 'Standard', fabric: '', fit: '', chart: 'Regular', f: {} };
+const start = { design: 0, colour: 0, picked: false, shown: {}, cat: 'Semua', cuts: ['Short sleeve'], ngroup: 'Round and V-neck', neck: '', fgroup: 'Standard', fabric: '', fit: '', chart: 'Regular', f: {} };
 let S = { ...start };
 
 const code = (d, c) => DESIGNS[d][1] + String(DESIGNS[d][2] + c).padStart(2, '0');
 const src = (d, c) => `img/designs/${code(d, c).toLowerCase()}.webp`;
 const split = s => { const i = s.lastIndexOf(' '); return [s.slice(0, i), s.slice(i + 1)]; };
 const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
-const plus = n => EXTRA[n] ? `+RM${EXTRA[n]}` : 'Included';
+const plus = n => EXTRA[n] ? `+RM${EXTRA[n]}` : 'Termasuk';
 const chips = (id, list, on, key) => {
   $(id).innerHTML = list.map(v => `<button type="button" id="${id}-${list.indexOf(v)}" data-k="${key}" data-v="${v}" aria-pressed="${on(v)}">${v}</button>`).join('');
 };
 
 function cards() {
-  chips('cats', ['All', ...new Set(DESIGNS.map(d => d[0]))], v => v === S.cat, 'cat');
+  chips('cats', ['Semua', ...new Set(DESIGNS.map(d => d[0]))], v => v === S.cat, 'cat');
   $('cards').innerHTML = DESIGNS.map((d, i) => {
-    if (S.cat !== 'All' && d[0] !== S.cat) return '';
+    if (S.cat !== 'Semua' && d[0] !== S.cat) return '';
     const c = S.shown[i] || 0, on = S.picked && S.design === i && S.colour === c;
     return `<article class="card"><div class="pic"><img loading="lazy" src="${src(i, c)}" alt="${d[0]} jersey ${code(i, c)}, ${split(d[3][c])[0].toLowerCase()}, front and back"></div>
       <div class="row"><h3>${code(i, c)}</h3><div class="dots">${d[3].map((s, n) => { const [name, hex] = split(s); return `<button type="button" id="dot-${i}-${n}" data-d="${i}" data-c="${n}" aria-label="${name}" title="${name}" aria-pressed="${n === c}"><i style="background:${hex}"></i></button>`; }).join('')}</div></div>
-      <button type="button" class="use${on ? ' on' : ''}" id="use-${i}" data-use="${i}">${on ? 'Chosen' : 'Use this design'}</button></article>`;
+      <button type="button" class="use${on ? ' on' : ''}" id="use-${i}" data-use="${i}">${on ? 'Dipilih' : 'Pilih design ini'}</button></article>`;
   }).join('');
 }
 
@@ -42,26 +42,26 @@ function estimate() {
   const base = S.cuts.map(c => (deal && PROMO.prices[c]) || PRICES[c]).filter(Boolean); if (!base.length) return null;
   const more = [S.neck, S.fabric, S.fit].reduce((t, n) => t + (EXTRA[n] || 0), 0), q = parseInt(S.f.qty) || 0;
   const range = m => [...new Set([Math.min(...base), Math.max(...base)].map(b => ((b + more) * m).toLocaleString('en-MY')))].join('–');
-  return { each: `RM${range(1)} each${deal && S.cuts.some(c => PROMO.prices[c]) ? ' (promo)' : ''}`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
+  return { each: `RM${range(1)} sehelai${deal && S.cuts.some(c => PROMO.prices[c]) ? ' (promo)' : ''}`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
 }
 
 function summary() {
   const date = S.f.date ? S.f.date.split('-').reverse().join('/') : '';
   const design = S.picked ? `${code(S.design, S.colour)} (${DESIGNS[S.design][0]}, ${split(DESIGNS[S.design][3][S.colour])[0].toLowerCase()})` : '';
-  const rows = [['Design', design || 'My own idea'], ['Cuts', S.cuts.join(', ')], ['Neckline', S.neck], ['Fabric', S.fabric], ['Body fit', S.fit], ['Quantity', S.f.qty && S.f.qty + ' pcs'], ['Needed by', date], ['For', S.f.org], ['Notes', S.f.note]];
+  const rows = [['Design', design || 'Idea sendiri'], ['Cuts', S.cuts.join(', ')], ['Neckline', S.neck], ['Fabric', S.fabric], ['Body fit', S.fit], ['Jumlah', S.f.qty && S.f.qty + ' helai'], ['Tarikh perlu', date], ['Untuk', S.f.org], ['Nota', S.f.note]];
   const dl = $('sum'); dl.textContent = '';
   for (const [k, v] of rows) {
-    if (!v && !['Neckline', 'Fabric', 'Quantity'].includes(k)) continue;
+    if (!v && !['Neckline', 'Fabric', 'Jumlah'].includes(k)) continue;
     const t = document.createElement('dt'), d = document.createElement('dd');
-    t.textContent = k; d.textContent = v || 'Not sure yet'; dl.append(t, d);
+    t.textContent = k; d.textContent = v || 'Belum pasti'; dl.append(t, d);
   }
   const e = estimate();
-  $('est').textContent = e ? e.each : 'Choose a cut';
-  $('tot').textContent = parseInt(S.f.qty) < MIN_ORDER ? `Minimum order is ${MIN_ORDER} pieces` : e?.total ? `About ${e.total} for ${parseInt(S.f.qty)} pieces` : 'Add a quantity to see the total';
+  $('est').textContent = e ? e.each : 'Pilih cut dulu';
+  $('tot').textContent = parseInt(S.f.qty) < MIN_ORDER ? `Minimum order ${MIN_ORDER} helai` : e?.total ? `Lebih kurang ${e.total} untuk ${parseInt(S.f.qty)} helai` : 'Isi jumlah helai untuk tengok total';
   $('pick').src = S.picked ? src(S.design, S.colour) : 'img/science-long.webp';
   $('pick').alt = S.picked ? 'Your chosen design' : 'Example of a custom DripLab jersey';
-  const msg = "Hi DripLab, I'd like a quote for custom jerseys.\n\n" + rows.filter(r => r[1]).map(r => r.join(': ')).join('\n');
-  const full = msg + (e ? `\nWebsite estimate: ${e.each}${e.total ? `, about ${e.total} in total` : ''}` : '');
+  const msg = "Hi DripLab, saya nak tanya harga custom jersey.\n\n" + rows.filter(r => r[1]).map(r => r.join(': ')).join('\n');
+  const full = msg + (e ? `\nAnggaran website: ${e.each}${e.total ? `, lebih kurang ${e.total} semua` : ''}` : '');
   $('send').href = wa(full);
   return full;
 }
@@ -71,9 +71,9 @@ function sizes() {
   const [h, ...rows] = CHARTS[S.chart], cols = h.split(','), ci = cols.indexOf('Chest'), want = parseFloat(S.f.chest);
   const data = rows.map(r => r.split(' ')), hit = ci > 0 && want ? data.findIndex(r => +r[ci] >= want) : -1;
   $('tbl').innerHTML = `<thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${data.map((r, i) => `<tr${i === hit ? ' class="hit"' : ''}>${r.map((v, n) => n ? `<td>${v}</td>` : `<th scope="row">${v.replace('_', ' ')}</th>`).join('')}</tr>`).join('')}</tbody>`;
-  $('fit').textContent = !want ? '' : ci < 0 ? 'Shorts are sized by waist and hip. Compare with a pair that fits you.'
-    : hit < 0 ? 'That is bigger than this chart. Message us and we will help.'
-    : `Try size ${data[hit][0].replace('_', ' ')} (chest ${data[hit][ci]} inches).`;
+  $('fit').textContent = !want ? '' : ci < 0 ? 'Saiz shorts ikut pinggang dan pinggul. Banding dengan seluar yang selesa anda pakai.'
+    : hit < 0 ? 'Lebih besar dari jadual ini. Mesej kami, kami tolong.'
+    : `Cuba saiz ${data[hit][0].replace('_', ' ')} (chest ${data[hit][ci]} inci).`;
 }
 
 function promo() {
@@ -82,12 +82,12 @@ function promo() {
 }
 
 function prices() {
-  const row = (n, k) => `<tr><th scope="row">${n}</th><td>RM${PRICES[n]}</td><td>${PRICES[k] ? 'RM' + PRICES[k] : 'Ask us'}</td></tr>`;
-  $('ptbl').innerHTML = `<thead><tr><th scope="col">Per piece</th><th scope="col">Adult</th><th scope="col">Kids</th></tr></thead><tbody>${row('Short sleeve', 'Kids short sleeve')}${row('3/4 sleeve')}${row('Long sleeve', 'Kids long sleeve')}${row('Muslimah', 'Kids Muslimah')}${row('Singlet', 'Kids singlet')}</tbody>`;
+  const row = (n, k) => `<tr><th scope="row">${n}</th><td>RM${PRICES[n]}</td><td>${PRICES[k] ? 'RM' + PRICES[k] : 'Tanya kami'}</td></tr>`;
+  $('ptbl').innerHTML = `<thead><tr><th scope="col">Sehelai</th><th scope="col">Dewasa</th><th scope="col">Kids</th></tr></thead><tbody>${row('Short sleeve', 'Kids short sleeve')}${row('3/4 sleeve')}${row('Long sleeve', 'Kids long sleeve')}${row('Muslimah', 'Kids Muslimah')}${row('Singlet', 'Kids singlet')}</tbody>`;
 }
 
 function shirts() {
-  $('shirts').innerHTML = SHIRTS.map(([k, n]) => `<li><a href="${wa(`Hi DripLab, I'd like to ask about work shirt ${k} (${n}).`)}"><img loading="lazy" src="img/designs/${k.toLowerCase()}.webp" alt="Work shirt ${k}, ${n}"><b>${k}</b></a></li>`).join('');
+  $('shirts').innerHTML = SHIRTS.map(([k, n]) => `<li><a href="${wa(`Hi DripLab, saya nak tanya pasal work shirt ${k} (${n}).`)}"><img loading="lazy" src="img/designs/${k.toLowerCase()}.webp" alt="Work shirt ${k}, ${n}"><b>${k}</b></a></li>`).join('');
 }
 
 function all() { shirts(); promo(); prices(); cards(); build(); summary(); sizes(); }
@@ -102,7 +102,7 @@ document.addEventListener('click', e => {
   else if (use) { S.design = +use; S.colour = S.shown[use] || 0; S.picked = true; }
   else if (b.id === 'copy') {
     const msg = summary();
-    (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(() => { $('said').textContent = `Copied. Paste it to ${PHONE_TEXT}.`; }, () => { $('said').textContent = msg; });
+    (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(() => { $('said').textContent = `Dah copy. Paste ke ${PHONE_TEXT}.`; }, () => { $('said').textContent = msg; });
     return;
   } else return;
   if (k === 'cat') cards(); else if (k === 'chart') sizes(); else if (k) { build(); summary(); } else { cards(); summary(); }
@@ -114,7 +114,7 @@ document.addEventListener('input', e => {
   S.f[e.target.id] = e.target.value; e.target.id === 'chest' ? sizes() : summary();
 });
 $('form').addEventListener('submit', e => e.preventDefault());
-for (const a of document.querySelectorAll('[data-wa]')) a.href = wa(`Hi DripLab, I'd like to ask about ${a.dataset.wa || 'custom jerseys'}.`);
+for (const a of document.querySelectorAll('[data-wa]')) a.href = wa(`Hi DripLab, saya nak tanya pasal ${a.dataset.wa || 'custom jersey'}.`);
 for (const n of document.querySelectorAll('[data-num]')) n.textContent = PHONE_TEXT;
 
 // Keeps choices when the preview page reloads itself; does nothing on a normal website.
