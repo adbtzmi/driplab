@@ -34,15 +34,12 @@ function build() {
   $('fabrics').innerHTML = FABRICS.map((f, i) => f[2] !== S.fgroup ? '' : `<button type="button" id="fab-${i}" data-k="fabric" data-v="${f[0]}" aria-pressed="${S.fabric === f[0]}"><img src="img/fabrics/${i}.webp" alt=""><span>${f[0]}<small>${f[1]} GSM</small><small>${plus(f[0])}</small></span></button>`).join('');
 }
 
-const promoOn = () => Date.now() <= Date.parse(PROMO.ends);
-
 // Price per piece and total, as a range when the chosen cuts cost different amounts.
 function estimate() {
-  const deal = promoOn() && parseInt(S.f.qty) >= PROMO.min;
-  const base = S.cuts.map(c => (deal && PROMO.prices[c]) || PRICES[c]).filter(Boolean); if (!base.length) return null;
+  const base = S.cuts.map(c => PRICES[c]).filter(Boolean); if (!base.length) return null;
   const more = [S.neck, S.fabric, S.fit].reduce((t, n) => t + (EXTRA[n] || 0), 0), q = parseInt(S.f.qty) || 0;
   const range = m => [...new Set([Math.min(...base), Math.max(...base)].map(b => ((b + more) * m).toLocaleString('en-MY')))].join('–');
-  return { each: `RM${range(1)} sehelai${deal && S.cuts.some(c => PROMO.prices[c]) ? ' (promo)' : ''}`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
+  return { each: `RM${range(1)} sehelai`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
 }
 
 function summary() {
@@ -76,11 +73,6 @@ function sizes() {
     : `Cuba saiz ${data[hit][0].replace('_', ' ')} (chest ${data[hit][ci]} inci).`;
 }
 
-function promo() {
-  $('promo').hidden = !promoOn();
-  $('promolist').innerHTML = Object.entries(PROMO.prices).map(([n, p]) => `<li><span>${n}</span><b>RM${p}</b><s>RM${PRICES[n]}</s></li>`).join('');
-}
-
 function prices() {
   const row = (n, k) => `<tr><th scope="row">${n}</th><td>RM${PRICES[n]}</td><td>${PRICES[k] ? 'RM' + PRICES[k] : 'Tanya kami'}</td></tr>`;
   $('ptbl').innerHTML = `<thead><tr><th scope="col">Sehelai</th><th scope="col">Dewasa</th><th scope="col">Kids</th></tr></thead><tbody>${row('Short sleeve', 'Kids short sleeve')}${row('3/4 sleeve')}${row('Long sleeve', 'Kids long sleeve')}${row('Muslimah', 'Kids Muslimah')}${row('Singlet', 'Kids singlet')}</tbody>`;
@@ -90,7 +82,7 @@ function shirts() {
   $('shirts').innerHTML = SHIRTS.map(([k, n]) => `<li><a href="${wa(`Hi DripLab, saya nak tanya pasal work shirt ${k} (${n}).`)}"><img loading="lazy" src="img/designs/${k.toLowerCase()}.webp" alt="Work shirt ${k}, ${n}"><b>${k}</b></a></li>`).join('');
 }
 
-function all() { shirts(); promo(); prices(); cards(); build(); summary(); sizes(); }
+function all() { shirts(); prices(); cards(); build(); summary(); sizes(); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;

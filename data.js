@@ -3,12 +3,6 @@ const PHONE = '601135140195'; // WhatsApp number, with 60 in front and no spaces
 const PHONE_TEXT = '011-3514 0195';
 const MIN_ORDER = 5; // pieces; also written in index.html
 
-// Year-end promo. It switches itself off after the end time, Malaysia time.
-const PROMO = {
-  ends: '2026-12-31T23:59:59+08:00', min: 5,
-  prices: { 'Short sleeve': 30, '3/4 sleeve': 33, 'Long sleeve': 35, 'Muslimah': 40 },
-};
-
 // Our own designs. Colours of one design have codes in a row: DL13, DL14, DL15, DL16.
 // Photos are img/designs/dl13.webp and so on.
 const DESIGNS = [
