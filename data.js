@@ -3,11 +3,12 @@ const PHONE = '601135140195'; // WhatsApp number, with 60 in front and no spaces
 const PHONE_TEXT = '011-3514 0195';
 const MIN_ORDER = 5; // pieces; also written in index.html
 
-// Corporate shirt promo: [name, promo price, normal price]. It switches itself off after the end time, Malaysia time.
-// The minimum, the end date and the RM65 in the heading are also written in index.html.
+// January promo. Jersey prices also go into the calculator. Corporate is [name, promo price, normal price]. It switches itself off after the end time, Malaysia time.
+// The minimum, the end date and the "dari" prices are also written in index.html.
 const PROMO = {
-  ends: '2027-01-31T23:59:59+08:00',
-  prices: [['Lengan pendek', 65, 75], ['Lengan panjang', 70, 80], ['Muslimah', 75, 85]],
+  ends: '2027-01-31T23:59:59+08:00', min: 10,
+  jersey: { 'Short sleeve': 32, '3/4 sleeve': 35, 'Long sleeve': 37, 'Muslimah': 42 },
+  corporate: [['Lengan pendek', 65, 75], ['Lengan panjang', 70, 80], ['Muslimah', 75, 85]],
 };
 
 // Our own designs. Colours of one design have codes in a row: DL13, DL14, DL15, DL16.

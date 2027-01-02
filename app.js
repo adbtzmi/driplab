@@ -34,12 +34,15 @@ function build() {
   $('fabrics').innerHTML = FABRICS.map((f, i) => f[2] !== S.fgroup ? '' : `<button type="button" id="fab-${i}" data-k="fabric" data-v="${f[0]}" aria-pressed="${S.fabric === f[0]}"><img src="img/fabrics/${i}.webp" alt=""><span>${f[0]}<small>${f[1]} GSM</small><small>${plus(f[0])}</small></span></button>`).join('');
 }
 
+const promoOn = () => Date.now() <= Date.parse(PROMO.ends);
+
 // Price per piece and total, as a range when the chosen cuts cost different amounts.
 function estimate() {
-  const base = S.cuts.map(c => PRICES[c]).filter(Boolean); if (!base.length) return null;
+  const deal = promoOn() && parseInt(S.f.qty) >= PROMO.min;
+  const base = S.cuts.map(c => (deal && PROMO.jersey[c]) || PRICES[c]).filter(Boolean); if (!base.length) return null;
   const more = [S.neck, S.fabric, S.fit].reduce((t, n) => t + (EXTRA[n] || 0), 0), q = parseInt(S.f.qty) || 0;
   const range = m => [...new Set([Math.min(...base), Math.max(...base)].map(b => ((b + more) * m).toLocaleString('en-MY')))].join('–');
-  return { each: `RM${range(1)} sehelai`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
+  return { each: `RM${range(1)} sehelai${deal && S.cuts.some(c => PROMO.jersey[c]) ? ' (promo)' : ''}`, total: q >= MIN_ORDER ? `RM${range(q)}` : '' };
 }
 
 function summary() {
@@ -75,9 +78,10 @@ function sizes() {
 
 // Everything marked data-promo shows only while the promo runs.
 function promo() {
-  const on = Date.now() <= Date.parse(PROMO.ends);
+  const on = promoOn(), list = rows => rows.map(([n, p, was]) => `<li><span>${n}</span><b>RM${p}</b><s>RM${was}</s></li>`).join('');
   for (const e of document.querySelectorAll('[data-promo]')) e.hidden = !on;
-  $('promolist').innerHTML = PROMO.prices.map(([n, p, was]) => `<li><span>${n}</span><b>RM${p}</b><s>RM${was}</s></li>`).join('');
+  $('promojersey').innerHTML = list(Object.entries(PROMO.jersey).map(([n, p]) => [{ 'Short sleeve': 'Lengan pendek', '3/4 sleeve': 'Lengan 3/4', 'Long sleeve': 'Lengan panjang' }[n] || n, p, PRICES[n]]));
+  $('promocorporate').innerHTML = list(PROMO.corporate);
 }
 
 function prices() {
