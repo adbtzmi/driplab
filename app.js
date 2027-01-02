@@ -73,6 +73,13 @@ function sizes() {
     : `Cuba saiz ${data[hit][0].replace('_', ' ')} (chest ${data[hit][ci]} inci).`;
 }
 
+// Everything marked data-promo shows only while the promo runs.
+function promo() {
+  const on = Date.now() <= Date.parse(PROMO.ends);
+  for (const e of document.querySelectorAll('[data-promo]')) e.hidden = !on;
+  $('promolist').innerHTML = PROMO.prices.map(([n, p, was]) => `<li><span>${n}</span><b>RM${p}</b><s>RM${was}</s></li>`).join('');
+}
+
 function prices() {
   const row = (n, k) => `<tr><th scope="row">${n}</th><td>RM${PRICES[n]}</td><td>${PRICES[k] ? 'RM' + PRICES[k] : 'Tanya kami'}</td></tr>`;
   $('ptbl').innerHTML = `<thead><tr><th scope="col">Sehelai</th><th scope="col">Dewasa</th><th scope="col">Kids</th></tr></thead><tbody>${row('Short sleeve', 'Kids short sleeve')}${row('3/4 sleeve')}${row('Long sleeve', 'Kids long sleeve')}${row('Muslimah', 'Kids Muslimah')}${row('Singlet', 'Kids singlet')}</tbody>`;
@@ -82,7 +89,7 @@ function shirts() {
   $('shirts').innerHTML = SHIRTS.map(([k, n]) => `<li><a href="${wa(`Hi DripLab, saya nak tanya pasal work shirt ${k} (${n}).`)}"><img loading="lazy" src="img/designs/${k.toLowerCase()}.webp" alt="Work shirt ${k}, ${n}"><b>${k}</b></a></li>`).join('');
 }
 
-function all() { shirts(); prices(); cards(); build(); summary(); sizes(); }
+function all() { shirts(); promo(); prices(); cards(); build(); summary(); sizes(); }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
